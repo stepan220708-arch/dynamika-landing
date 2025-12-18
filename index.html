@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamika Agency — Telegram-боты под ключ</title>
+  <meta name="description" content="Dynamika Agency (Омск) — Telegram-боты под ключ: заявки, продажи, поддержка, интеграции." />
+  <meta property="og:title" content="Dynamika Agency — Telegram-боты под ключ" />
+  <meta property="og:description" content="Автоматизируем заявки, продажи и поддержку в Telegram. Быстро, аккуратно, современно." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0f19" />
+
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --text:#e9eefc;
+      --muted: rgba(233,238,252,.72);
+      --muted2: rgba(233,238,252,.55);
+      --stroke: rgba(255,255,255,.10);
+      --stroke2: rgba(255,255,255,.14);
+
+      --brand1:#7c3aed; /* violet */
+      --brand2:#22c55e; /* green */
+      --brand3:#06b6d4; /* cyan */
+
+      --shadow: 0 20px 80px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 28px;
+
+      --max: 1120px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 15% 0%, rgba(124,58,237,.30), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(6,182,212,.25), transparent 55%),
+                  radial-gradient(900px 700px at 50% 100%, rgba(34,197,94,.18), transparent 60%),
+                  linear-gradient(180deg, #070a12 0%, #0b0f19 60%, #070a12 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* top nav */
+    .nav{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11,15,25,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width: 34px; height: 34px; border-radius: 12px;
+      background: radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+                  linear-gradient(135deg, var(--brand1), var(--brand3));
+      box-shadow: 0 10px 40px rgba(124,58,237,.25);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .nav-links{
+      display:flex; align-items:center; gap: 18px;
+      color: var(--muted);
+      font-weight: 550;
+      font-size: 14px;
+    }
+    .nav-links a{ padding: 8px 10px; border-radius: 12px; }
+    .nav-links a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+
+    .nav-cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 14px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      will-change: transform;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn-primary{
+      border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.85));
+      box-shadow: 0 18px 60px rgba(124,58,237,.25);
+    }
+    .btn-primary:hover{ background: linear-gradient(135deg, rgba(124,58,237,1), rgba(6,182,212,.92)); }
+    .pill{
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 6px 10px;
+      border-radius: 999px;
+      display:inline-flex; gap:8px; align-items:center;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.15));
+      box-shadow: 0 0 0 3px rgba(34,197,94,.12);
+    }
+
+    /* hero */
+    .hero{
+      padding: 56px 0 18px;
+      position: relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .nav-links{ display:none; }
+    }
+
+    .hero-card{
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius2);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(420px 220px at 10% 10%, rgba(124,58,237,.35), transparent 60%),
+                  radial-gradient(380px 260px at 90% 0%, rgba(6,182,212,.25), transparent 55%),
+                  radial-gradient(600px 400px at 50% 110%, rgba(34,197,94,.16), transparent 65%);
+      pointer-events:none;
+      filter: blur(0px);
+      opacity: .9;
+    }
+    .hero-card > *{ position:relative; }
+
+    .h1{
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -1px;
+    }
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+    .hero-actions{ display:flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .meta{
+      display:flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 18px;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .meta span{
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    /* side card */
+    .side{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position: relative;
+      overflow:hidden;
+    }
+    .side:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(220px 220px at 25% 25%, rgba(34,197,94,.20), transparent 60%),
+                  radial-gradient(300px 220px at 100% 30%, rgba(124,58,237,.22), transparent 60%);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .side > *{ position:relative; }
+
+    .kpi{
+      display:grid; gap: 10px;
+      margin-top: 14px;
+    }
+    .kpi-item{
+      display:flex; align-items:flex-start; gap: 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .icon{
+      width: 36px; height: 36px; border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .icon svg{ width: 18px; height: 18px; opacity: .92; }
+    .kpi-title{ font-weight: 700; }
+    .kpi-text{ color: var(--muted); font-size: 13px; line-height:1.35; margin-top: 3px; }
+
+    /* sections */
+    section{ padding: 34px 0; }
+    .section-title{
+      font-size: 22px;
+      letter-spacing: -.2px;
+      margin: 0 0 14px;
+    }
+    .section-sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 72ch;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px){
+      .grid3{ grid-template-columns: 1fr; }
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      overflow:hidden;
+      position:relative;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.16);
+    }
+    .card h3{ margin: 10px 0 6px; font-size: 16px; }
+    .card p{ margin:0; color: var(--muted); line-height:1.55; font-size: 14px; }
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.88);
+    }
+
+    /* steps */
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px){
+      .steps{ grid-template-columns: 1fr; }
+    }
+    .step{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+    }
+    .num{
+      width: 34px; height: 34px; border-radius: 14px;
+      display:grid; place-items:center;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(124,58,237,.85), rgba(6,182,212,.60));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 14px 40px rgba(124,58,237,.18);
+    }
+    .step h4{ margin: 12px 0 6px; font-size: 15px; }
+    .step p{ margin:0; color: var(--muted); font-size: 13.5px; line-height:1.55; }
+
+    /* pricing */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .pricing{ grid-template-columns: 1fr; }
+    }
+    .price{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 18px;
+      position: relative;
+      overflow:hidden;
+    }
+    .price.featured{
+      background: linear-gradient(180deg, rgba(124,58,237,.18), rgba(255,255,255,.04));
+      border-color: rgba(124,58,237,.35);
+      box-shadow: 0 24px 90px rgba(124,58,237,.18);
+    }
+    .price h3{ margin: 6px 0 8px; }
+    .amount{
+      font-size: 30px; font-weight: 900; letter-spacing: -.6px;
+      margin: 0 0 8px;
+    }
+    .amount small{
+      font-size: 13px; font-weight: 650;
+      color: var(--muted);
+    }
+    .list{ margin: 12px 0 16px; padding:0; list-style:none; display:grid; gap:10px; }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      color: var(--muted);
+      font-size: 14px;
+      line-height:1.35;
+    }
+    .check{
+      width: 18px; height: 18px; flex: 0 0 18px;
+      border-radius: 6px;
+      background: rgba(34,197,94,.18);
+      border: 1px solid rgba(34,197,94,.25);
+      display:grid; place-items:center;
+      margin-top:2px;
+    }
+    .check svg{ width: 12px; height: 12px; }
+
+    /* faq */
+    .faq{
+      display:grid; gap: 10px;
+    }
+    details{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 14px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 750;
+      color: rgba(255,255,255,.92);
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .faq p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height:1.6;
+      font-size: 14px;
+    }
+    .chev{
+      width: 18px; height: 18px;
+      transition: transform .2s ease;
+      opacity:.9;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+
+    /* footer */
+    footer{
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.10);
+      margin-top: 20px;
+    }
+    .footer-grid{
+      display:flex; justify-content:space-between; gap: 18px; flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* subtle entrance */
+    .reveal{ opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show{ opacity: 1; transform: translateY(0); }
+
+    /* mobile menu */
+    .burger{
+      display:none;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+    }
+    .burger svg{ width: 20px; height: 20px; }
+    @media (max-width: 980px){
+      .burger{ display:inline-flex; align-items:center; justify-content:center; }
+    }
+    .mobile{
+      display:none;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 10px 0 14px;
+    }
+    .mobile a{
+      display:block;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    .mobile a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+    .mobile.show{ display:block; }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Dynamika Agency">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Dynamika Agency</span>
+          <span class="pill"><span class="dot"></span> Омск • Онлайн</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Навигация">
+          <a href="#benefits">Выгоды</a>
+          <a href="#tasks">Задачи</a>
+          <a href="#process">Процесс</a>
+          <a href="#pricing">Пакеты</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-cta">
+          <button class="burger" id="burger" aria-label="Открыть меню">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <a class="btn" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Написать</a>
+          <a class="btn btn-primary" href="#contact">Заказать бота</a>
+        </div>
+      </div>
+
+      <div class="mobile" id="mobileNav">
+        <a href="#benefits">Выгоды</a>
+        <a href="#tasks">Задачи</a>
+        <a href="#process">Процесс</a>
+        <a href="#pricing">Пакеты</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card reveal">
+            <span class="pill"><span class="dot"></span> Telegram-боты под ключ</span>
+            <h1 class="h1">Автоматизируем заявки, продажи и поддержку в Telegram</h1>
+            <p class="sub">
+              Делаем ботов, которые реально работают: собирают заявки 24/7, сокращают рутину,
+              подключают интеграции и дают понятную логику без “мертвых кнопок”.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Написать в Telegram</a>
+              <a class="btn" href="#tasks">Что умеет бот</a>
+            </div>
+
+            <div class="meta" aria-label="Коротко о нас">
+              <span>Сроки: 3–10 дней</span>
+              <span>Интеграции: Sheets/CRM/API</span>
+              <span>Поддержка после запуска</span>
+            </div>
+          </div>
+
+          <aside class="side reveal" aria-label="Плюсы">
+            <div class="tag">Почему это выглядит “дорого”</div>
+            <div class="kpi">
+              <div class="kpi-item">
+                <div class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M7 12l3 3 7-7" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="kpi-title">Четкий сценарий</div>
+                  <div class="kpi-text">Пользователь всегда понимает куда нажимать и что будет дальше.</div>
+                </div>
+              </div>
+
+              <div class="kpi-item">
+                <div class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3v18M3 12h18" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="kpi-title">Быстрый запуск</div>
+                  <div class="kpi-text">Собираем MVP, тестируем, докручиваем. Не растягиваем на вечность.</div>
+                </div>
+              </div>
+
+              <div class="kpi-item">
+                <div class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 7h16v10H4z" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+                    <path d="M7 10h6M7 13h10" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="kpi-title">Интеграции</div>
+                  <div class="kpi-text">Google Sheets, CRM, Notion, webhook/API — по задаче.</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#pricing">Пакеты</a>
+              <a class="btn" href="#contact">Контакт</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <h2 class="section-title reveal">Что вы получите</h2>
+        <p class="section-sub reveal">
+          Telegram-бот — это не “игрушка”. Это нормальный инструмент: берёт на себя рутину и ускоряет деньги.
+        </p>
+
+        <div class="grid3">
+          <div class="card reveal">
+            <span class="tag">24/7</span>
+            <h3>Заявки без менеджера</h3>
+            <p>Клиент пишет → бот задаёт вопросы → отправляет заявку вам. Без пропущенных сообщений.</p>
+          </div>
+          <div class="card reveal">
+            <span class="tag">Экономия времени</span>
+            <h3>Минус рутина</h3>
+            <p>Ответы, анкеты, статусы, напоминания — автоматом. Вы занимаетесь бизнесом, а не переписками.</p>
+          </div>
+          <div class="card reveal">
+            <span class="tag">Система</span>
+            <h3>Порядок в процессах</h3>
+            <p>Единая логика, понятные кнопки, корректные тексты. Не стыдно показывать клиентам.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks">
+      <div class="container">
+        <h2 class="section-title reveal">Какие задачи закрываем</h2>
+        <p class="section-sub reveal">
+          Соберём сценарий под вашу нишу: услуги, магазины, обучение, записи, консультации, логистика.
+        </p>
+
+        <div class="grid3">
+          <div class="card reveal">
+            <span class="tag">Продажи</span>
+            <h3>Квиз → заявка → менеджер</h3>
+            <p>Форма, вопросы, выбор услуг, сбор контактов, отправка в Telegram/почту/таблицу.</p>
+          </div>
+          <div class="card reveal">
+            <span class="tag">Контент</span>
+            <h3>Каталог и прайс</h3>
+            <p>Структура по разделам, карточки, кнопки “заказать/уточнить”, быстрый поиск.</p>
+          </div>
+          <div class="card reveal">
+            <span class="tag">Автоматизация</span>
+            <h3>Интеграции</h3>
+            <p>Google Sheets, CRM, Notion, webhook/API — чтобы данные не терялись и не копировались руками.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <h2 class="section-title reveal">Как работаем</h2>
+        <p class="section-sub reveal">
+          Я веду от идеи до запуска: объясняю простым языком, показываю прогресс, сдаю аккуратно.
+        </p>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h4>Уточняем задачу</h4>
+            <p>Кто пользователь, что нужно собрать/показать, куда отправлять заявки, какие ограничения.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h4>Прототип сценария</h4>
+            <p>Кнопки, ветки диалога, тексты, структура — вы сразу видите логику до разработки.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h4>Разработка и тесты</h4>
+            <p>Делаем, проверяем, правим. Чтобы не “сломалось” на реальных клиентах.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">4</div>
+            <h4>Запуск и поддержка</h4>
+            <p>Инструкция, передача, помощь после сдачи. При необходимости — доработки и развитие.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title reveal">Пакеты</h2>
+        <p class="section-sub reveal">
+          Цены ориентировочные. Точную стоимость скажу после понимания логики и интеграций.
+        </p>
+
+        <div class="pricing">
+          <div class="price reveal">
+            <span class="tag">Start</span>
+            <h3>Быстрый запуск</h3>
+            <p class="amount">от 10 000 ₽ <small>/ 3–5 дней</small></p>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>Меню + базовые сценарии</li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Сбор заявки и контактов</li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Уведомление менеджеру</li>
+            </ul>
+            <a class="btn" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Обсудить Start</a>
+          </div>
+
+          <div class="price featured reveal">
+            <span class="tag">Business</span>
+            <h3>Оптимальный</h3>
+            <p class="amount">от 20 000 ₽ <small>/ 5–10 дней</small></p>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Сценарии + ветвления</li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Интеграция (Sheets/CRM)</li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Тексты, структура, качество</li>
+            </ul>
+            <a class="btn btn-primary" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Хочу Business</a>
+          </div>
+
+          <div class="price reveal">
+            <span class="tag">Pro</span>
+            <h3>Сложная система</h3>
+            <p class="amount">от 30 000 ₽ <small>/ от 10 дней</small></p>
+            <ul class="list">
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Сложная логика/роли</li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Оплаты/админ-панель (по задаче)</li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-8" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Поддержка и развитие</li>
+            </ul>
+            <a class="btn" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Обсудить Pro</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title reveal">FAQ</h2>
+
+        <div class="faq">
+          <details class="reveal">
+            <summary>Сколько занимает разработка? <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Обычно 3–10 дней. Чем больше логики/интеграций — тем больше срок. Но без “вечной разработки”.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Вы всё объясните, если я не разбираюсь? <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Да. Общаемся простыми словами: что бот делает, какие кнопки, куда приходят заявки, что вы управляете сами.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Можно доработать бота потом? <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Да. Логика и сценарии спокойно расширяются: новые ветки, интеграции, фильтры, рассылки, роли.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Что нужно от меня для старта? <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Просто описать: кто ваш клиент, какие услуги/товары, какие вопросы нужно задать, куда отправлять заявки. Остальное соберу я.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Где бот будет работать 24/7? <svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Можно на сервере (VDS/VPS). Если нужно — помогу с развёртыванием и стабильной работой.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="hero-card reveal" style="padding:22px;">
+          <span class="pill"><span class="dot"></span> Готов обсудить задачу</span>
+          <h2 class="section-title" style="margin-top:12px;">Напишите — соберу решение под ваш бизнес</h2>
+          <p class="section-sub" style="margin-bottom:16px;">
+            Быстро уточню задачу и предложу 2–3 варианта реализации под ваш бюджет.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn" href="#top">Вернуться вверх</a>
+          </div>
+          <div class="meta" style="margin-top:14px;">
+            <span>Контакт: @Roshupa123</span>
+            <span>Город: Омск</span>
+            <span>Формат: онлайн</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>© <span id="y"></span> Dynamika Agency — Telegram-боты под ключ</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn" style="padding:9px 12px;" href="https://t.me/Roshupa123" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn" style="padding:9px 12px;" href="#pricing">Прайс</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // mobile menu
+    const burger = document.getElementById('burger');
+    const mobileNav = document.getElementById('mobileNav');
+    burger?.addEventListener('click', () => {
+      mobileNav.classList.toggle('show');
+    });
+    mobileNav?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileNav.classList.remove('show'));
+    });
+
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // reveal on scroll
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('show');
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
